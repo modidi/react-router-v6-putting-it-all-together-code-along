@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useOutletContext } from "react-router-dom"
+import { useNavigate, useOutletContext } from "react-router-dom"
 
 function BookstoreForm() {
   const [name, setName] = useState("")
@@ -7,6 +7,9 @@ function BookstoreForm() {
 
    {/* destructure addBookstore from useOutletContext */}
   const { addBookstore } = useOutletContext()
+
+  // call useNavigate hook to get navigate function
+  const navigate = useNavigate()
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -26,6 +29,9 @@ function BookstoreForm() {
     .then(store => {
        {/* use addBookstore to update state */}
         addBookstore(store)
+
+        // navigate to new bookstore page
+         navigate(`/bookstores${store.id}`)
     })
     .catch(console.log)
   }
