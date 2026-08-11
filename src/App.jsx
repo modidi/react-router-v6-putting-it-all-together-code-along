@@ -10,21 +10,18 @@ import BookstoreForm from "./pages/BookstoreForm"
 
 const App = () => (
   <BrowserRouter>
-  <Router>
-
-    <Route path="/" element={ <Home />} />
-     <Route path="about" element={ <About />} />
-      <Route path="bookstores" element={ <BookstoreContainer/>} />
-      <Route path="" element={ <BookstoreList/>} />
-      <Route path="new" element={ <BookstoreForm/>} />
-      <Route path=":id" element={ <BookstoreCard/>} />
-       <Route path="books/new" element={ <BookForm/>} />
-        <Route path="books/:bookId" element={ <BookCard/>} />
-
-
-  </Router>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="about" element={<About />} />
+      <Route path="bookstores" element={<BookstoreContainer />}>
+        <Route index element={<BookstoreList />} />
+        <Route path="new" element={<BookstoreForm />} />
+        <Route path=":id" element={<BookstoreCard />} />
+      </Route>
+      <Route path="books/new" element={<BookForm />} />
+      <Route path="books/:bookId" element={<BookCard />} />
+    </Routes>
   </BrowserRouter>
 )
 
 export default App
-
