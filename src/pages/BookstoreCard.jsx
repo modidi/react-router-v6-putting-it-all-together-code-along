@@ -1,9 +1,14 @@
 import { useParams, useOutletContext, Link, Outlet } from "react-router-dom"
 
 function BookstoreCard() {
-  const { id } = useParams()
-  const { bookstores } = useOutletContext()
 
+    {/* get id of bookstore from route params */}
+  const { id } = useParams()
+
+     {/* get value of bookstores from outlet context */}
+  const { bookstores, updateBookStore } = useOutletContext()
+
+    {/* find bookstore id and all bookstores */}
   const bookstore = bookstores.find(b => b.id === Number(id))
 
   if (!bookstore) return <h2>Bookstore not found.</h2>
@@ -21,7 +26,9 @@ function BookstoreCard() {
         ))}
       </ul>
        <Link to="books/new">Add New Book</Link>
-      <Outlet />
+
+        {/* add bookstores and updateBookstore to context */}
+      <Outlet context={{bookstores, updateBookstore}} />
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useOutletContext, useParams } from "react-router-dom"
 import { v4 as uuidv4 } from 'uuid'
 
 function BookForm() {
@@ -6,8 +7,13 @@ function BookForm() {
   const [author, setAuthor] = useState("")
   const [pages, setPages] = useState("")
 
-  const bookstores = []
-  const id = null
+  // destructure bookstores and updateBookstore from outlet context
+  const { bookstores, updateBookStore } = useOutletContext ()
+
+  // get bookstore id from params
+  const { id } = useParams ()
+
+  // find bookstore using id and all bookstores
   const bookstore = bookstores.find(store => store.id === id)
   
   if (!bookstore) { return <h2>Bookstore not found.</h2>}

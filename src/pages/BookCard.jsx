@@ -1,7 +1,14 @@
-function BookCard() {
-    const bookstores = []
-    const id = null
+// import useOutletContext and useParams
+import { useOutletContext, useParams } from "react-router-dom"
 
+function BookCard() {
+   // destructure bookstores from outlet context
+    const { bookstores } = useOutletContext ()
+
+     // get id and bookId from params
+    const { id, bookId } = useParams ()
+
+     // find bookstore from id and bookstores
     const bookstore = bookstores.find(store => store.id === id)
 
     if (!bookstore) return <h2>Bookstore not found.</h2>

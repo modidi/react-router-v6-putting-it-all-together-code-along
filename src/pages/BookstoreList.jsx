@@ -1,6 +1,9 @@
-import { Link } from "react-router-dom";
+// import useOutletContext
+import { Link, useOutletContext } from "react-router-dom";
+
 const BookstoreList = () => {
-    const bookstores = []
+      {/* use useOutletContext and destructure bookstores value */}
+    const bookstores = useOutletContext()
 
     const displayBookstores = bookstores.map(store => (
         <li key={store.id}><Link to={store.id}>{store.name}</Link></li>
