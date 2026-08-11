@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useNavigate, useOutletContext, useParams } from "react-router-dom"
 import { v4 as uuidv4 } from 'uuid'
 
 function BookForm() {
@@ -6,8 +7,16 @@ function BookForm() {
   const [author, setAuthor] = useState("")
   const [pages, setPages] = useState("")
 
-  const bookstores = []
-  const id = null
+  // destructure bookstores and updateBookstore from outlet context
+  const { bookstores, updateBookStore } = useOutletContext ()
+
+  // get bookstore id from params
+  const { id } = useParams ()
+
+   // call useNavigate hook to get navigate function 
+  const navigate = useNavigate()
+
+  // find bookstore using id and all bookstores
   const bookstore = bookstores.find(store => store.id === id)
   
   if (!bookstore) { return <h2>Bookstore not found.</h2>}
@@ -34,7 +43,10 @@ function BookForm() {
         return r.json()
     })
     .then(updatedBookstore => {
-        console.log(updatedBookstore)
+          updateBookstore(updatedBookstore)
+          
+        // navigate to new book page
+        navigate(`/bookstores${id}/books${newBook.id}`)
     })
     .catch(console.log)
   }

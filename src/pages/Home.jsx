@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import NavBar from "../components/NavBar"
 
 function Home() {
@@ -11,8 +12,8 @@ function Home() {
         </p>
         <nav>
           {/* Students will add Links for navigation */}
-          <a>View Bookstores</a> |{" "}
-          <a>Learn More About This App</a>
+           <Link to="/bookstores">View Bookstores</Link> |{" "}
+          <Link to="/about">Learn More About This App</Link>
         </nav>
       </main>
     </>
