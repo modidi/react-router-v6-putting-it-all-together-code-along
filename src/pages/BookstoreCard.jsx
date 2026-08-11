@@ -1,4 +1,4 @@
-import { useParams, useOutletContext, Outlet } from "react-router-dom"
+import { useParams, useOutletContext, Link, Outlet } from "react-router-dom"
 
 function BookstoreCard() {
   const { id } = useParams()
@@ -16,11 +16,11 @@ function BookstoreCard() {
       <ul>
         {bookstore.books.map(book => (
           <li key={book.id}>
-            <a>{book.title}</a>
+           <Link to={`books/${book.id}`}>{book.title}</Link> 
           </li>
         ))}
       </ul>
-      <a>Add New Book</a>
+       <Link to="books/new">Add New Book</Link>
       <Outlet />
     </div>
   )
